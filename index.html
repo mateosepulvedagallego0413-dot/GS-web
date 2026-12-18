@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS Creative Studio (@bygsstudio) | Impresión 3D, Modelado &amp; Prototipado</title>
+  <meta name="description" content="Impresión 3D, Modelado CAD, Prototipado Funcional y Soluciones a Medida por GS Creative Studio (@bygsstudio). Explora nuestro catálogo o cotiza tu proyecto directo por WhatsApp." />
+
+  <link rel="icon" type="image/svg+xml" href="./logo-gs.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="./logo-gs.svg" />
+  <link rel="apple-touch-icon" href="./logo-gs.svg" />
+  <meta name="apple-mobile-web-app-title" content="GS Creative Studio" />
+  <meta name="theme-color" content="#183624" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GS Creative Studio (@bygsstudio) | Impresión 3D &amp; Prototipado" />
+  <meta property="og:description" content="Materializamos tus ideas en 3D: impresión FDM/Resina, modelado, repuestos, kits y soluciones a medida con atención directa por WhatsApp." />
+  <meta property="og:url" content="https://linktr.ee/GScstudio" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "GS Creative Studio",
+        "alternateName": "bygsstudio",
+        "url": "https://linktr.ee/GScstudio",
+        "telephone": "+573019326081",
+        "sameAs": [
+          "https://linktr.ee/GScstudio"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "GS Creative Studio | bygsstudio",
+        "url": "https://linktr.ee/GScstudio"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    .sc-header-logo {
+      width: 36px;
+      height: 36px;
+      max-width: 36px;
+      max-height: 36px;
+      border-radius: 9999px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .sc-header-logo {
+        width: 40px;
+        height: 40px;
+        max-width: 40px;
+        max-height: 40px;
+      }
+    }
+    .sc-login-logo {
+      width: 56px;
+      height: 56px;
+      max-width: 56px;
+      max-height: 56px;
+      border-radius: 9999px;
+      object-fit: cover;
+      margin: 0 auto 8px auto;
+    }
+    .sc-icon-svg {
+      width: 20px;
+      height: 20px;
+      max-width: 20px;
+      max-height: 20px;
+      flex-shrink: 0;
+    }
+    .sc-icon-sm {
+      width: 16px;
+      height: 16px;
+      max-width: 16px;
+      max-height: 16px;
+      flex-shrink: 0;
+    }
+    .kit-contents-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background-color: #F4F1EA;
+      border: 1px dashed #B9C4B5;
+    }
+    .kit-contents-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #183624;
+      margin-bottom: 4px;
+    }
+    .kit-contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #334155;
+    }
+    .kit-contents-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 1.5px 0;
+    }
+    .kit-contents-qty {
+      font-size: 11px;
+      font-weight: 600;
+      color: #244C34;
+      white-space: nowrap;
+    }
+    .catalog-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: #EAE6DA;
+    }
+    .catalog-media-box img,
+    .catalog-media-box .catalog-media-fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="#tienda" onclick="goToCatalogCategoriesHome(); return false;" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+        <img
+          src="./logo-gs.svg"
+          alt="Logo GS Creative Studio"
+          class="sc-header-logo rounded-full object-cover shadow-md border border-pink-200 transition shrink-0"
+        />
+        <div class="truncate">
+          <span class="font-brand text-lg sm:text-xl font-bold text-soul-strawberry tracking-tight">GS Creative Studio</span>
+          <span class="hidden md:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-soul-pastel text-soul-pink">@bygsstudio · 3D &amp; Prototipado</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button type="button" onclick="goToCatalogCategoriesHome()" id="nav-store-btn" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-soul-pastel text-soul-strawberry transition">
+          Catálogo
+        </button>
+        <button type="button" onclick="openCustomQuoteModal()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-soul-dark text-white hover:bg-soul-strawberry transition">
+          🛠️ Cotizar 3D
+        </button>
+        <button onclick="switchMainView('admin')" id="nav-admin-btn" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-600 hover:bg-pink-50 hover:text-soul-strawberry transition flex items-center gap-1">
+          <span>Admin</span>
+          <span id="badge-pending-nav" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-soul-strawberry text-white rounded-full">0</span>
+        </button>
+        <button onclick="toggleCartDrawer(true)" class="relative p-2 sm:p-2.5 rounded-full bg-soul-pink text-white hover:bg-soul-strawberry transition shadow-sm" aria-label="Abrir bolsa de pedido">
+          <svg xmlns="http://www.w3.org/2000/svg" class="sc-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cart-count-badge" class="absolute -top-1 -right-1 bg-soul-strawberry text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VISTA 1: CATÁLOGO PÚBLICO Y SOLICITUD A MEDIDA -->
+  <main id="view-store" class="flex-1">
+    <section class="relative overflow-hidden bg-gradient-to-br from-soul-pastel via-pink-50 to-soul-cream border-b border-pink-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="max-w-xl text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white text-soul-strawberry shadow-sm mb-3">
+            🧊 Impresión 3D · Modelado CAD · Prototipado
+          </span>
+          <h1 class="font-brand text-3xl sm:text-5xl font-bold text-soul-dark leading-tight">
+            Materializa tus ideas con <span class="text-soul-pink">GS Creative Studio</span>
+          </h1>
+          <p class="mt-3 text-gray-600 text-sm sm:text-base">
+            Explora nuestro catálogo de piezas impresas en 3D, sets funcionales y producción por lotes, o solicita tu diseño y fabricación a medida con asesoría directa por WhatsApp.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3.5 sm:gap-4 hero-cta-group">
+            <button type="button" onclick="openCustomQuoteModal()"
+              class="px-4 py-2.5 rounded-xl bg-soul-strawberry hover:bg-soul-pink text-white text-xs sm:text-sm font-bold shadow transition">
+              📐 Cotizar Proyecto / Pieza a Medida
+            </button>
+            <a href="https://linktr.ee/GScstudio" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-soul-pastel text-soul-dark border border-pink-200 text-xs sm:text-sm font-semibold shadow-sm transition">
+              🔗 Portafolio &amp; Redes (@bygsstudio)
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-lg border border-pink-100 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-soul-pastel text-soul-strawberry flex items-center justify-center text-2xl mb-3">
+            ⚙️
+          </div>
+          <h2 class="font-brand text-xl font-bold text-soul-strawberry">¿Cómo trabajar con nosotros?</h2>
+          <ol class="mt-3 text-left text-xs sm:text-sm text-gray-600 space-y-2">
+            <li><strong>1.</strong> Elige productos del catálogo o abre <strong>Cotizar 3D</strong> para un desarrollo personalizado.</li>
+            <li><strong>2.</strong> Revisa tu bolsa, indica material, medidas o referencia y completa tus datos.</li>
+            <li><strong>3.</strong> Envía tu solicitud a <strong>WhatsApp (+57 301 9326081)</strong> para iniciar producción.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div id="store-categories-view" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-brand text-2xl font-bold text-soul-dark">Líneas &amp; Categorías 3D</h2>
+            <p class="text-xs sm:text-sm text-gray-500">Selecciona una línea de producto o solicita una solución fabricada a medida</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <button type="button" onclick="openCustomQuoteModal()"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-soul-dark text-white hover:bg-soul-strawberry transition">
+              + Solicitud a medida
+            </button>
+            <button type="button" onclick="openAllCategoriesCatalog()"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-soul-strawberry border border-pink-200 hover:bg-soul-pastel transition">
+              Ver todo el catálogo →
+            </button>
+          </div>
+        </div>
+
+        <div id="store-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="col-span-full text-center py-10 text-gray-400">Cargando catálogo de GS Creative Studio...</div>
+        </div>
+      </div>
+
+      <div id="store-products-view" class="hidden space-y-5">
+        <div id="sweetceron-promo-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-soul-pastel via-pink-50 to-amber-50 border border-pink-200 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-soul-strawberry text-white">Producción por Lotes / B2B</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">35% OFF desde 30 uds.</span>
+              </div>
+              <h3 class="font-brand text-lg sm:text-xl font-bold text-soul-dark">
+                Tarifa preferencial por volumen: 35% de descuento desde 30 unidades
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600">
+                Al solicitar <strong>30 unidades o más de una misma referencia de producción en serie</strong>, obtienes un <strong>35% de descuento</strong> aplicado automáticamente sobre esa referencia.
+              </p>
+            </div>
+            <div class="text-xs font-semibold text-soul-strawberry bg-white/90 px-3.5 py-2 rounded-xl border border-pink-200 shrink-0">
+              Ajusta la cantidad en cada tarjeta para simular el lote
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-pink-100 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="returnToCategoriesView()"
+                class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-soul-pastel text-soul-strawberry hover:bg-pink-100 transition">
+                ← Categorías
+              </button>
+              <span id="store-active-category-badge" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-soul-pink text-white">
+                Todos los productos
+              </span>
+              <span id="store-results-count" class="text-xs text-gray-500">0 productos</span>
+            </div>
+
+            <div class="relative w-full sm:w-72">
+              <input type="text" id="store-search" oninput="handleStoreFilterOrSearchChange()" placeholder="Buscar pieza, kit o material..."
+                class="w-full pl-10 pr-4 py-2 rounded-full bg-soul-cream border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+              <svg xmlns="http://www.w3.org/2000/svg" class="sc-icon-sm text-gray-400 absolute left-3.5 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <div id="store-category-filters" class="flex flex-wrap gap-2 pt-1 border-t border-pink-50"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="store-brand-filter" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                🧵 Filtrar por Material / Línea
+              </label>
+              <select id="store-brand-filter" onchange="setStoreBrand(this.value)"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm font-medium text-soul-dark focus:outline-none focus:ring-2 focus:ring-soul-pink">
+                <option value="all">Todos los materiales / líneas</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="store-type-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div id="store-products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+
+        <div id="store-scroll-sentinel" class="py-4 text-center">
+          <button id="store-load-more-btn" type="button" onclick="loadMoreStoreProducts()"
+            class="hidden px-5 py-2.5 rounded-full bg-white border border-pink-200 text-soul-strawberry text-xs font-bold shadow-xs hover:bg-soul-pastel transition">
+            Cargar más piezas...
+          </button>
+          <p id="store-scroll-status" class="text-xs text-gray-400"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISTA 2: PANEL ADMINISTRADOR -->
+  <section id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div id="admin-login-box" class="max-w-md mx-auto bg-white rounded-3xl p-8 shadow-lg border border-pink-100">
+      <div class="text-center mb-6">
+        <img
+          src="./logo-gs.svg"
+          alt="Logo GS Creative Studio"
+          class="sc-login-logo rounded-full object-cover shadow-md border border-pink-200 mb-2"
+        />
+        <h2 class="font-brand text-2xl font-bold text-soul-dark">Acceso Administrador</h2>
+        <p class="text-xs text-gray-500 mt-1">Inicia sesión con tu cuenta autorizada de GS Creative Studio (@bygsstudio)</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Correo electrónico</label>
+          <input type="email" id="admin-email" required placeholder="admin@bygsstudio.com"
+            class="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Contraseña</label>
+          <input type="password" id="admin-password" required placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white font-semibold text-sm shadow transition">
+          Ingresar al Panel
+        </button>
+        <p id="admin-login-error" class="text-xs text-red-600 text-center hidden"></p>
+      </form>
+    </div>
+
+    <div id="admin-dashboard" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-pink-100 shadow-sm">
+        <div>
+          <h2 class="font-brand text-2xl font-bold text-soul-strawberry">Panel de Gestión · GS Creative Studio</h2>
+          <p class="text-xs text-gray-500">Conectado en tiempo real con Supabase · @bygsstudio</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button onclick="refreshAllAdminData()" class="px-3.5 py-2 rounded-xl bg-soul-pastel text-soul-strawberry text-xs font-semibold hover:bg-pink-100 transition">
+            🔄 Actualizar Datos
+          </button>
+          <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-gray-100 text-gray-700 text-xs font-semibold hover:bg-gray-200 transition">
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-tabs-scroll-wrap border-b border-pink-100 pb-3">
+        <div class="admin-tabs-track flex items-center gap-2">
+          <button type="button" onclick="toggleAdminSidebarMenu(true)" id="btn-admin-hamburger"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-soul-dark text-white hover:bg-soul-strawberry shadow-sm transition flex items-center gap-2"
+            aria-label="Abrir menú de secciones">
+            <span class="text-base leading-none">☰</span>
+            <span class="hidden sm:inline">Más secciones</span>
+          </button>
+
+          <button type="button" onclick="switchAdminTab('inventario')" id="tab-inventario" class="admin-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-soul-pink text-white shadow-sm transition">
+            📦 Inventario
+          </button>
+          <button type="button" onclick="switchAdminTab('insumos')" id="tab-insumos" class="admin-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition">
+            🧪 Insumos
+          </button>
+          <button type="button" onclick="switchAdminTab('pos')" id="tab-pos" class="admin-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition">
+            🛍️ Registrar Venta
+          </button>
+          <button type="button" onclick="switchAdminTab('creditos')" id="tab-creditos" class="admin-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition">
+            💳 Créditos <span id="tab-credits-count" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs">0</span>
+          </button>
+          <button type="button" onclick="switchAdminTab('facturas')" id="tab-facturas" class="admin-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition">
+            🧾 Facturas
+          </button>
+          <button type="button" onclick="switchAdminTab('pedidos')" id="tab-pedidos" class="admin-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition flex items-center gap-1.5">
+            <span>📥 Pedidos Web</span>
+            <span id="tab-pending-count" class="px-1.5 py-0.5 rounded-full bg-soul-pastel text-soul-strawberry text-xs font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-sidebar-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleAdminSidebarMenu(false)" class="absolute inset-0 bg-black/40"></div>
+        <aside class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl border-r border-pink-100 flex flex-col justify-between p-5 z-10">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-pink-100">
+              <div>
+                <p class="font-brand text-lg font-bold text-soul-strawberry">GS Creative Studio</p>
+                <p class="text-[11px] text-gray-500">Secciones adicionales de gestión</p>
+              </div>
+              <button type="button" onclick="toggleAdminSidebarMenu(false)"
+                class="w-8 h-8 rounded-full bg-soul-pastel text-soul-strawberry hover:bg-pink-100 font-bold text-sm flex items-center justify-center transition"
+                aria-label="Cerrar menú lateral">
+                ✕
+              </button>
+            </div>
+
+            <nav class="space-y-2">
+              <button type="button" onclick="selectAdminTabFromMenu('kits')" id="tab-kits"
+                class="admin-tab admin-side-item w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition flex items-center justify-between">
+                <span>🧩 Sets &amp; Ensambles</span>
+              </button>
+
+              <button type="button" onclick="selectAdminTabFromMenu('categorias')" id="tab-categorias"
+                class="admin-tab admin-side-item w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition flex items-center justify-between">
+                <span>🏷️ Categorías</span>
+              </button>
+
+              <button type="button" onclick="selectAdminTabFromMenu('clientes')" id="tab-clientes"
+                class="admin-tab admin-side-item w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition flex items-center justify-between">
+                <span>👥 Clientes</span>
+              </button>
+
+              <button type="button" onclick="selectAdminTabFromMenu('estrella')" id="tab-estrella"
+                class="admin-tab admin-side-item w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-gray-700 border border-pink-100 hover:bg-soul-pastel transition flex items-center justify-between">
+                <span>⭐️ Productos &amp; Combos</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="pt-4 border-t border-pink-100 text-[11px] text-gray-400">
+            Todas las secciones principales visibles arriba sin scroll horizontal; accede aquí a Sets, Categorías, Clientes y Productos Estrella.
+          </div>
+        </aside>
+      </div>
+
+      <!-- TAB 1: PEDIDOS WEB -->
+      <div id="panel-pedidos" class="admin-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm">
+          <h3 class="font-bold text-lg text-soul-dark mb-1">⏳ Pedidos Web Pendientes por Aprobar</h3>
+          <p class="text-xs text-gray-500 mb-4">Al aprobar un pedido, se genera automáticamente su factura en Supabase y se descuenta el inventario (incluyendo componentes de sets/ensambles).</p>
+          <div id="admin-pending-orders-list" class="space-y-4"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm">
+          <h3 class="font-bold text-lg text-soul-dark mb-4">🧾 Últimas Facturas / Ventas Registradas</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm min-w-[540px]">
+              <thead class="bg-soul-pastel text-soul-strawberry uppercase text-xs">
+                <tr>
+                  <th class="p-3 rounded-l-lg">Factura</th>
+                  <th class="p-3">Fecha</th>
+                  <th class="p-3">Cliente</th>
+                  <th class="p-3">Pago</th>
+                  <th class="p-3">Total</th>
+                  <th class="p-3 rounded-r-lg text-right">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="admin-sales-history-body" class="divide-y divide-pink-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: POS RÁPIDO -->
+      <div id="panel-pos" class="admin-panel hidden">
+        <div class="max-w-2xl bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-soul-dark">🛍️ Registrar Venta o Proyecto Directo</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="relative" id="pos-client-wrapper">
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Nombre del Cliente / Empresa</label>
+              <input type="text" id="pos-client-name" autocomplete="off"
+                oninput="handlePosClientInput()"
+                onfocus="handlePosClientInput()"
+                onkeydown="handleAutocompleteKeydown(event, 'pos-client-suggestions')"
+                placeholder="Escribe para buscar o crear cliente..."
+                class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+              <div id="pos-client-suggestions" class="autocomplete-dropdown hidden"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Tipo de Pago</label>
+              <select id="pos-payment-type" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-soul-pink">
+                <option value="contado">Contado (Pagado)</option>
+                <option value="credito">Crédito / Anticipo Pendiente</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="border-t border-pink-100 pt-4">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Buscar y Agregar Producto / Servicio a la Venta</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1" id="pos-product-wrapper">
+                <input type="text" id="pos-product-search" autocomplete="off"
+                  oninput="handlePosProductInput()"
+                  onfocus="handlePosProductInput()"
+                  onkeydown="handleAutocompleteKeydown(event, 'pos-product-suggestions')"
+                  placeholder="Escribe el nombre de la pieza, set o servicio..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+                <input type="hidden" id="pos-selected-product-id" value="" />
+                <div id="pos-product-suggestions" class="autocomplete-dropdown hidden"></div>
+              </div>
+              <input type="number" id="pos-product-qty" inputmode="numeric" value="1" min="1" step="1" class="w-full sm:w-24 px-3 py-2 rounded-xl border border-pink-200 text-sm text-center focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+              <button type="button" onclick="addPosItem()" class="px-4 py-2 rounded-xl bg-soul-pastel text-soul-strawberry font-semibold text-sm hover:bg-pink-100 transition shrink-0">
+                + Agregar
+              </button>
+            </div>
+            <p id="pos-selected-product-hint" class="text-[11px] text-gray-400 mt-1.5">Selecciona un ítem de la lista desplegable para agregarlo.</p>
+          </div>
+
+          <div id="pos-items-list" class="space-y-2"></div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-pink-100">
+            <span class="font-bold text-gray-700">Total Venta:</span>
+            <span id="pos-total-display" class="text-xl font-bold text-soul-strawberry">$0</span>
+          </div>
+
+          <button type="button" onclick="submitPosSale()" class="w-full py-3 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white font-semibold text-sm shadow transition">
+            ✅ Confirmar Venta y Generar Factura
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB CRÉDITOS -->
+      <div id="panel-creditos" class="admin-panel hidden space-y-6">
+        <div id="credits-summary-kpis" class="mobile-total-grid grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <div class="bg-white rounded-2xl p-5 border border-pink-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-soul-dark">💳 Cuentas por Cobrar (Créditos y Saldos Pendientes)</h3>
+            <p class="text-xs text-gray-500">Al abonar el 100% del saldo pendiente, la factura pasa automáticamente a <strong>Contado (Pagado)</strong>.</p>
+          </div>
+          <input type="text" id="credits-search" oninput="renderCreditsSection()" placeholder="Buscar cliente o #factura..."
+            class="px-3.5 py-2 rounded-xl border border-pink-200 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+        </div>
+
+        <div id="credits-list-container" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 3: INVENTARIO & FOTOS -->
+      <div id="panel-inventario" class="admin-panel space-y-5">
+        <div id="admin-inventory-kpis" class="mobile-total-grid grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-pink-100 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openNewProductModal()"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-soul-strawberry hover:bg-soul-pink text-white shadow-sm transition">
+              + Nuevo Producto / Servicio
+            </button>
+            <button onclick="setAdminStockFilter('all', this)" class="inv-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-soul-pink text-white">Todos</button>
+            <button onclick="setAdminStockFilter('out', this)" class="inv-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700">🚫 Bajo Pedido (0)</button>
+            <button onclick="setAdminStockFilter('noimg', this)" class="inv-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700">🖼️ Sin Foto</button>
+            <button id="btn-optimize-existing-images" onclick="optimizeAllExistingImages()"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+              ⚡ Optimizar Fotos Pesadas
+            </button>
+          </div>
+          <input type="text" id="admin-inv-search" oninput="renderAdminInventory()" placeholder="Filtrar producto..."
+            class="px-3.5 py-2 rounded-xl border border-pink-200 text-sm w-full sm:w-64" />
+        </div>
+
+        <div class="bg-white rounded-2xl border border-pink-100 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm min-w-[760px]">
+            <thead class="bg-soul-pastel text-soul-strawberry uppercase text-xs">
+              <tr>
+                <th class="p-3">Foto</th>
+                <th class="p-3">Producto / Referencia</th>
+                <th class="p-3">Categoría</th>
+                <th class="p-3">Stock</th>
+                <th class="p-3">Costo Producción</th>
+                <th class="p-3">Precio Venta</th>
+                <th class="p-3 text-center">Ver En Catálogo</th>
+                <th class="p-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inventory-body" class="divide-y divide-pink-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB INSUMOS -->
+      <div id="panel-insumos" class="admin-panel hidden space-y-5">
+        <div id="admin-insumos-kpis" class="mobile-total-grid grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+
+        <div class="bg-white rounded-2xl p-5 border border-pink-100 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-brand text-lg sm:text-xl font-bold text-soul-strawberry">🧪 Agregar Nuevo Insumo</h3>
+            <p class="text-xs text-gray-500">Registra filamentos, resinas, empaques, tornillería o materiales indicando su unidad de medida, la cantidad que compras por paquete/rollo y su costo total de compra.</p>
+          </div>
+
+          <form onsubmit="submitNewInsumo(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Nombre del Insumo *</label>
+              <input type="text" id="new-insumo-name" required placeholder="Ej. Filamento PLA+ Negro 1kg, Resina Gris, Bolsa Zip..."
+                class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Unidad de Medida *</label>
+              <input type="text" id="new-insumo-unit" required list="insumo-units-datalist" placeholder="Ej. gramos, ml, unidades, metros"
+                class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+              <datalist id="insumo-units-datalist">
+                <option value="gramos"></option>
+                <option value="ml"></option>
+                <option value="unidades"></option>
+                <option value="metros"></option>
+                <option value="kg"></option>
+                <option value="litros"></option>
+              </datalist>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Cantidad Comprada *</label>
+              <input type="number" id="new-insumo-qty" inputmode="decimal" required min="0.0001" step="any" placeholder="Ej. 1000"
+                oninput="updateNewInsumoUnitCostPreview()"
+                class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Costo Compra Total (COP) *</label>
+              <input type="number" id="new-insumo-cost" inputmode="decimal" required min="0" step="any" placeholder="Ej. 85000"
+                oninput="updateNewInsumoUnitCostPreview()"
+                class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-pink-50">
+              <p id="new-insumo-unit-preview" class="text-xs text-gray-500">
+                Costo calculado por unidad de medida: <strong class="text-soul-strawberry">$0</strong>
+              </p>
+              <button type="submit" id="btn-submit-new-insumo"
+                class="px-5 py-2.5 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+                + Guardar Insumo
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-pink-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-soul-dark">📋 Lista de Insumos Registrados</h3>
+            <p class="text-xs text-gray-500">Edita directamente nombre, unidad de medida, cantidad comprada o costo total y presiona Guardar, o elimina cualquier insumo.</p>
+          </div>
+          <input type="text" id="admin-insumos-search" oninput="renderAdminInsumos()" placeholder="Buscar insumo o unidad..."
+            class="px-3.5 py-2 rounded-xl border border-pink-200 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+        </div>
+
+        <div class="bg-white rounded-2xl border border-pink-100 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm min-w-[820px]">
+            <thead class="bg-soul-pastel text-soul-strawberry uppercase text-xs">
+              <tr>
+                <th class="p-3">Nombre del Insumo</th>
+                <th class="p-3">Unidad Medida</th>
+                <th class="p-3 text-right">Cant. Comprada</th>
+                <th class="p-3 text-right">Costo Compra (COP)</th>
+                <th class="p-3 text-right">Costo / Unidad</th>
+                <th class="p-3 text-right">Stock Actual</th>
+                <th class="p-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-insumos-body" class="divide-y divide-pink-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: SETS & ENSAMBLES -->
+      <div id="panel-kits" class="admin-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 border border-pink-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-brand text-xl font-bold text-soul-strawberry">🧩 Sets &amp; Ensambles 3D (Categoría 3) &amp; Recetas</h3>
+            <p class="text-xs text-gray-500">
+              El costo de producción se calcula automáticamente según las piezas/componentes del set y permanece bloqueado. Al vender un set se descuentan las unidades del set y de cada componente.
+            </p>
+          </div>
+          <button type="button" onclick="openKitFormModal(null)"
+            class="px-4 py-2.5 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+            + Crear Nuevo Set / Ensamble
+          </button>
+        </div>
+
+        <div id="admin-kits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- TAB 5: FACTURAS -->
+      <div id="panel-facturas" class="admin-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-pink-50 pb-4">
+            <div>
+              <h3 id="facturas-active-title" class="font-brand text-xl font-bold text-soul-strawberry">🧾 Facturas — Histórico / Todo</h3>
+              <p class="text-xs text-gray-500">Selecciona un periodo para actualizar los valores y la lista de facturas (hora Colombia: America/Bogota)</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setFacturasPeriod('historico', this)" class="fac-period-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-soul-pink text-white shadow-sm transition">
+                Histórico / Todo
+              </button>
+              <button type="button" onclick="setFacturasPeriod('hoy', this)" class="fac-period-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-soul-pastel text-soul-strawberry hover:bg-pink-100 transition">
+                Día
+              </button>
+              <button type="button" onclick="setFacturasPeriod('semana', this)" class="fac-period-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-soul-pastel text-soul-strawberry hover:bg-pink-100 transition">
+                Semana
+              </button>
+              <button type="button" onclick="setFacturasPeriod('mes', this)" class="fac-period-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-soul-pastel text-soul-strawberry hover:bg-pink-100 transition">
+                Mes
+              </button>
+              <button type="button" onclick="setFacturasPeriod('anual', this)" class="fac-period-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-soul-pastel text-soul-strawberry hover:bg-pink-100 transition">
+                Anual
+              </button>
+            </div>
+          </div>
+
+          <div id="facturas-zero-cost-warning" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm"></div>
+          <div id="facturas-kpi-grid" class="mobile-total-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-soul-dark">🧾 Facturas / Ventas Registradas</h3>
+              <p id="facturas-invoices-subtitle" class="text-xs text-gray-500">Mostrando todas las facturas históricas</p>
+            </div>
+            <input type="text" id="facturas-invoices-search" oninput="renderFacturasInvoicesTable()" placeholder="Buscar #factura o cliente..."
+              class="px-3.5 py-2 rounded-xl border border-pink-200 text-xs w-full sm:w-64" />
+          </div>
+
+          <div class="facturas-invoices-scroll">
+            <table class="w-full text-left text-xs sm:text-sm min-w-[620px]">
+              <thead class="bg-soul-pastel text-soul-strawberry uppercase text-xs">
+                <tr>
+                  <th class="p-3">Factura</th>
+                  <th class="p-3">Fecha</th>
+                  <th class="p-3">Cliente</th>
+                  <th class="p-3">Pago</th>
+                  <th class="p-3">Total</th>
+                  <th class="p-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="facturas-invoices-body" class="divide-y divide-pink-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: CLIENTES -->
+      <div id="panel-clientes" class="admin-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm">
+            <h3 class="font-bold text-lg text-soul-dark mb-1">🏆 Top 3 Clientes por Segmento</h3>
+            <p class="text-xs text-gray-500 mb-4">Clasificación según monto total facturado (contado + crédito)</p>
+            <div id="admin-clients-top-categories" class="space-y-4"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm">
+            <h3 class="font-bold text-lg text-soul-dark mb-1">🔔 Clientes sin Pedidos (+30 días)</h3>
+            <p class="text-xs text-gray-500 mb-4">Oportunidad para hacer seguimiento comercial o cotizar nuevos proyectos</p>
+            <div id="admin-clients-inactive-list" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-100 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-soul-dark">👥 Directorio Completo de Clientes</h3>
+              <p class="text-xs text-gray-500">Frecuencia de compra, segmento y última actividad</p>
+            </div>
+            <input type="text" id="admin-clients-search" oninput="renderClientsDirectory()" placeholder="Buscar cliente o segmento..."
+              class="px-3.5 py-2 rounded-xl border border-pink-200 text-sm w-full sm:w-64" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm min-w-[600px]">
+              <thead class="bg-soul-pastel text-soul-strawberry uppercase text-xs">
+                <tr>
+                  <th class="p-3">Cliente</th>
+                  <th class="p-3">Segmento</th>
+                  <th class="p-3">Pedidos</th>
+                  <th class="p-3">Contado</th>
+                  <th class="p-3">Crédito</th>
+                  <th class="p-3">Última Compra</th>
+                  <th class="p-3">Inactividad</th>
+                </tr>
+              </thead>
+              <tbody id="admin-clients-body" class="divide-y divide-pink-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: PRODUCTOS ESTRELLA Y COMBOS -->
+      <div id="panel-estrella" class="admin-panel hidden space-y-6">
+        <div id="admin-products-analysis-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- TAB 8: CATEGORÍAS (CREAR, EDITAR, REASIGNAR PRODUCTOS Y ELIMINAR) -->
+      <div id="panel-categorias" class="admin-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 border border-pink-100 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-brand text-xl font-bold text-soul-strawberry">🏷️ Gestión de Categorías del Catálogo</h3>
+              <p class="text-xs text-gray-500 mt-1">
+                Crea nuevas categorías, edita nombres o portadas, y elimina categorías reasignando automáticamente todos sus productos a otra categoría.
+              </p>
+            </div>
+          </div>
+
+          <form onsubmit="submitNewCategory(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end pt-3 border-t border-pink-50">
+            <div class="sm:col-span-5">
+              <label for="new-cat-name" class="block text-xs font-semibold text-gray-700 mb-1">Nombre de la Nueva Categoría *</label>
+              <input type="text" id="new-cat-name" required placeholder="Ej. Repuestos Automotrices, Filamentos, Accesorios..."
+                class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+            </div>
+            <div class="sm:col-span-5">
+              <label for="new-cat-image" class="block text-xs font-semibold text-gray-700 mb-1">Imagen de Portada (opcional, WebP automático)</label>
+              <input type="file" id="new-cat-image" accept="image/*"
+                class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-soul-pastel file:text-soul-strawberry hover:file:bg-pink-100" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" id="btn-submit-new-category"
+                class="w-full py-2.5 px-4 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                + Agregar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="admin-categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PARA ELIMINAR CATEGORÍA Y REASIGNAR PRODUCTOS ASOCIADOS -->
+  <div id="delete-category-modal" class="sc-modal-overlay fixed inset-0 z-50 hidden bg-black/50">
+    <div class="sc-modal-card bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-pink-100 pb-3.5">
+        <div>
+          <h3 id="delete-cat-modal-title" class="font-brand text-xl font-bold text-red-700">Eliminar Categoría</h3>
+          <p id="delete-cat-modal-subtitle" class="text-xs text-gray-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeDeleteCategoryModal()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-pink-50 text-gray-600 flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <form onsubmit="confirmDeleteCategoryWithReassign(event)" class="space-y-4">
+        <input type="hidden" id="delete-cat-source-id" value="" />
+
+        <div id="delete-cat-associated-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg leading-none">⚠️</span>
+            <div class="text-xs text-amber-900 space-y-1">
+              <p class="font-bold">Esta categoría tiene productos asociados</p>
+              <p id="delete-cat-products-summary" class="text-amber-800"></p>
+            </div>
+          </div>
+
+          <div id="delete-cat-products-preview" class="max-h-32 overflow-y-auto bg-white/90 rounded-xl p-2.5 border border-amber-200/80 text-xs text-gray-700 space-y-1"></div>
+
+          <div>
+            <label for="delete-cat-target-select" class="block text-xs font-bold text-amber-900 mb-1">
+              Mover automáticamente todos estos productos a la categoría: *
+            </label>
+            <select id="delete-cat-target-select"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-soul-dark focus:outline-none focus:ring-2 focus:ring-soul-pink">
+            </select>
+          </div>
+        </div>
+
+        <div id="delete-cat-empty-box" class="hidden p-4 rounded-2xl bg-soul-cream border border-pink-100 text-xs text-gray-600">
+          No hay productos asociados a esta categoría. Se eliminará directamente al confirmar.
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-pink-100">
+          <button type="button" onclick="closeDeleteCategoryModal()"
+            class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-semibold transition">
+            Cancelar
+          </button>
+          <button type="submit" id="btn-confirm-delete-category"
+            class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow transition">
+            Confirmar y Eliminar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SOLICITUD / COTIZACIÓN DE PROYECTO A MEDIDA (3D / CAD) -->
+  <div id="custom-quote-modal" class="sc-modal-overlay fixed inset-0 z-50 hidden bg-black/50">
+    <div class="sc-modal-card bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+        <div>
+          <h3 class="font-brand text-xl font-bold text-soul-strawberry">📐 Cotizar Solución / Pieza a Medida</h3>
+          <p class="text-xs text-gray-500">Cuéntanos tu idea, archivo STL/STEP o necesidad y te respondemos por WhatsApp.</p>
+        </div>
+        <button type="button" onclick="closeCustomQuoteModal()" class="p-2 rounded-full hover:bg-pink-50 text-gray-500">✕</button>
+      </div>
+
+      <form onsubmit="submitCustomQuoteToWhatsApp(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Tipo de Servicio *</label>
+          <select id="quote-service-type" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-soul-pink">
+            <option value="Impresión 3D (Ya tengo archivo STL / STEP / OBJ)">Impresión 3D (Ya tengo archivo STL / STEP / OBJ)</option>
+            <option value="Diseño & Modelado 3D desde cero">Diseño &amp; Modelado 3D desde cero</option>
+            <option value="Prototipado Funcional / Ingeniería">Prototipado Funcional / Ingeniería</option>
+            <option value="Repuesto o Pieza Reemplazo a Medida">Repuesto o Pieza de Reemplazo a Medida</option>
+            <option value="Producción por Lotes / Llaveros / Merch 3D">Producción por Lotes / Merchandising 3D</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Material Preferido</label>
+            <select id="quote-material" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-soul-pink">
+              <option value="Asesoría del estudio (Según uso)">Asesoría del estudio (Según uso)</option>
+              <option value="PLA / PLA+ (Estético y prototipos)">PLA / PLA+ (Estético y prototipos)</option>
+              <option value="PETG (Resistente / Exterior / Mecánico)">PETG (Resistente / Exterior / Mecánico)</option>
+              <option value="ABS / ASA (Alta temperatura)">ABS / ASA (Alta temperatura)</option>
+              <option value="TPU (Flexible / Goma)">TPU (Flexible / Goma)</option>
+              <option value="Resina Alta Definición">Resina Alta Definición</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Cantidad Estimada *</label>
+            <input type="number" id="quote-quantity" inputmode="numeric" min="1" value="1" required
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Descripción, Medidas aproximadas o Enlace de archivo *</label>
+          <textarea id="quote-description" rows="3" required placeholder="Ej. Necesito imprimir un soporte para cámara de 12x8 cm en color negro mate, o diseñar una carcasa a medida..."
+            class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Tu Nombre *</label>
+            <input type="text" id="quote-client-name" required placeholder="Nombre o empresa"
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Ciudad / Entrega (opcional)</label>
+            <input type="text" id="quote-city" placeholder="Medellín / Envío nacional"
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-pink-100">
+          <button type="button" onclick="closeCustomQuoteModal()"
+            class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-semibold transition">
+            Cancelar
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold shadow transition">
+            Enviar Cotización a WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL DEL CARRITO -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col justify-between">
+      <div class="p-5 border-b border-pink-100 flex items-center justify-between">
+        <h3 class="font-brand text-xl font-bold text-soul-strawberry">Tu Pedido · GS Creative Studio</h3>
+        <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-pink-50 text-gray-500">✕</button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-pink-100 bg-soul-cream space-y-3">
+        <div class="flex justify-between items-center text-base font-bold">
+          <span>Total estimado:</span>
+          <span id="cart-total-amount" class="text-xl text-soul-strawberry">$0</span>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <input type="text" id="checkout-name" placeholder="Tu nombre completo o empresa *" required
+            class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm" />
+          <input type="tel" id="checkout-phone" inputmode="tel" placeholder="Tu WhatsApp (Ej. 3019326081) *" required
+            class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm" />
+          <input type="text" id="checkout-address" placeholder="Color/material deseado, dirección o notas (opcional)"
+            class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm" />
+        </div>
+
+        <button onclick="submitCartToWhatsApp()"
+          class="w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
+          <span>Enviar pedido a WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PARA EDITAR FACTURA EXISTENTE EN SUPABASE -->
+  <div id="edit-invoice-modal" class="sc-modal-overlay fixed inset-0 z-50 hidden bg-black/50">
+    <div class="sc-modal-card bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-pink-100 pb-3.5">
+        <div>
+          <h3 id="edit-invoice-title" class="font-brand text-xl font-bold text-soul-strawberry">Editar Factura</h3>
+          <p class="text-xs text-gray-500 mt-0.5">Modifica cliente, fecha, tipo de pago e ítems para actualizar la factura en Supabase.</p>
+        </div>
+        <button type="button" onclick="closeEditInvoiceModal()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-pink-50 text-gray-600 flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <form onsubmit="submitEditInvoiceModal(event)" class="space-y-5">
+        <input type="hidden" id="edit-invoice-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="relative" id="edit-invoice-client-wrapper">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Cliente *</label>
+            <input type="text" id="edit-invoice-client" required autocomplete="off"
+              oninput="handleEditInvoiceClientInput()"
+              onfocus="handleEditInvoiceClientInput()"
+              onkeydown="handleAutocompleteKeydown(event, 'edit-invoice-client-suggestions')"
+              placeholder="Escribe para buscar o crear cliente..."
+              class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+            <div id="edit-invoice-client-suggestions" class="autocomplete-dropdown hidden"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Fecha y Hora *</label>
+            <input type="datetime-local" id="edit-invoice-date" required
+              class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Tipo de Pago *</label>
+            <select id="edit-invoice-payment"
+              class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-soul-pink">
+              <option value="contado">Contado (Pagado)</option>
+              <option value="credito">Crédito (Pendiente)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="border-t border-pink-100 pt-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase tracking-wider text-gray-600">Ítems de la Factura</label>
+            <button type="button" onclick="addEditInvoiceItemRow()"
+              class="px-3 py-1.5 rounded-xl bg-soul-pastel hover:bg-pink-100 text-soul-strawberry text-xs font-bold transition">
+              + Agregar ítem
+            </button>
+          </div>
+
+          <div id="edit-invoice-items-list" class="space-y-3 pb-4"></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-soul-cream border border-pink-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div>
+            <span class="text-gray-500">Costo estimado:</span>
+            <strong id="edit-invoice-cost-preview" class="text-gray-800 ml-1">$0</strong>
+            <span class="text-gray-400 mx-2">·</span>
+            <span class="text-gray-500">Ganancia estimada:</span>
+            <strong id="edit-invoice-profit-preview" class="text-emerald-600 ml-1">$0</strong>
+          </div>
+          <div class="text-base font-bold text-soul-strawberry">
+            Total Factura: <span id="edit-invoice-total-preview">$0</span>
+          </div>
+        </div>
+
+        <div class="sc-modal-sticky-footer flex flex-wrap items-center justify-end gap-2.5 pt-3.5 border-t border-pink-100">
+          <button type="button" onclick="closeEditInvoiceModal()"
+            class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-semibold transition">
+            Cancelar
+          </button>
+          <button type="submit" id="btn-submit-edit-invoice"
+            class="px-5 py-2.5 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white text-xs sm:text-sm font-bold shadow transition">
+            Guardar Cambios en Factura
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PARA CREAR / EDITAR SET O ENSAMBLE (CATEGORÍA 3) -->
+  <div id="kit-editor-modal" class="sc-modal-overlay fixed inset-0 z-50 hidden bg-black/50">
+    <div class="sc-modal-card bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+        <div>
+          <h3 id="kit-modal-title" class="font-brand text-xl font-bold text-soul-strawberry">Crear Nuevo Set / Ensamble (Categoría 3)</h3>
+          <p class="text-xs text-gray-500">El costo de producción se calcula automáticamente y permanece bloqueado.</p>
+        </div>
+        <button type="button" onclick="closeKitFormModal()" class="p-2 rounded-full hover:bg-pink-50 text-gray-500">✕</button>
+      </div>
+
+      <form onsubmit="submitKitFormModal(event)" class="space-y-4">
+        <input type="hidden" id="kit-edit-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Nombre del Set / Ensamble *</label>
+            <input type="text" id="kit-form-name" required placeholder="Ej. Set Organizador Escritorio Modular 3D"
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Stock Inicial del Set *</label>
+            <input type="number" id="kit-form-stock" inputmode="numeric" required min="0" step="1" value="1"
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">🔒 Costo de Producción (Calculado / Bloqueado)</label>
+            <input type="text" id="kit-form-cost-locked" value="$0" readonly disabled
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-gray-100 text-gray-700 font-bold text-sm cursor-not-allowed" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Precio de Venta del Set (COP) *</label>
+            <input type="number" id="kit-form-price" inputmode="numeric" required min="0" step="1" value="0"
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+        </div>
+
+        <p id="kit-margin-preview" class="text-xs font-semibold text-emerald-700">Costo total: $0 · Ganancia estimada: $0</p>
+
+        <div class="border-t border-pink-100 pt-3 space-y-2">
+          <label class="block text-xs font-semibold text-gray-700">Buscar y agregar piezas/componentes al set</label>
+          <div class="relative" id="kit-comp-search-wrapper">
+            <input type="text" id="kit-comp-search-input" autocomplete="off"
+              oninput="handleKitComponentSearchInput()"
+              onfocus="handleKitComponentSearchInput()"
+              onkeydown="handleAutocompleteKeydown(event, 'kit-comp-suggestions')"
+              placeholder="Escribe para buscar piezas del inventario..."
+              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+            <div id="kit-comp-suggestions" class="autocomplete-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div id="kit-form-components-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-pink-100">
+          <button type="button" onclick="closeKitFormModal()"
+            class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-semibold transition">
+            Cancelar
+          </button>
+          <button type="submit" id="btn-submit-kit-form"
+            class="px-5 py-2.5 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white text-xs sm:text-sm font-bold shadow transition">
+            Guardar Set en Categoría 3
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PARA CREAR NUEVO PRODUCTO / SERVICIO EN INVENTARIO -->
+  <div id="new-product-modal" class="sc-modal-overlay fixed inset-0 z-50 hidden bg-black/50">
+    <div class="sc-modal-card bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-pink-100 pb-4">
+        <div>
+          <h3 class="font-brand text-xl sm:text-2xl font-bold text-soul-strawberry">+ Nuevo Producto / Servicio 3D</h3>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Agrega una pieza impresa, servicio o lote e indica qué insumos y cantidades lleva según su unidad de medida.</p>
+        </div>
+        <button type="button" onclick="closeNewProductModal()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-pink-50 text-gray-600 flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <form onsubmit="submitNewProduct(event)" class="space-y-5">
+        <div>
+          <label class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">Nombre del Producto o Servicio *</label>
+          <input type="text" id="new-prod-name" required placeholder="Ej. Soporte Auriculares Geométrico PLA+ Negro"
+            class="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">Categoría *</label>
+            <select id="new-prod-category" class="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-soul-pink">
+              <option value="1">Impresión 3D &amp; Piezas</option>
+              <option value="2">Producción por Lotes / B2B</option>
+              <option value="3">Sets &amp; Ensambles 3D</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">Stock Inicial (0 = Bajo Pedido) *</label>
+            <input type="number" id="new-prod-stock" inputmode="numeric" required min="0" step="1" value="1"
+              class="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-soul-cream border border-pink-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-soul-strawberry">🧪 Insumos que lleva este producto</h4>
+              <p class="text-xs text-gray-500 mt-0.5">Escribe el nombre del insumo para filtrar coincidencias e indica la cantidad según su unidad de medida.</p>
+            </div>
+            <span id="new-prod-insumos-cost-badge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-pink-200 text-soul-strawberry self-start sm:self-auto shrink-0">
+              Costo insumos: $0
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="relative w-full" id="new-prod-insumo-search-wrapper">
+              <label for="new-prod-insumo-search" class="block text-xs font-semibold text-gray-700 mb-1.5">
+                🔍 Buscar Insumo por Nombre
+              </label>
+              <div class="relative">
+                <input type="text" id="new-prod-insumo-search" autocomplete="off"
+                  oninput="handleNewProdInsumoSearchInput()"
+                  onfocus="handleNewProdInsumoSearchInput()"
+                  onkeydown="handleAutocompleteKeydown(event, 'new-prod-insumo-suggestions')"
+                  placeholder="Escribe para buscar filamento, resina, bolsa, tornillo..."
+                  class="w-full px-4 py-2.5 pr-9 rounded-xl border border-pink-200 bg-white text-sm text-soul-dark focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+                <button type="button" id="new-prod-insumo-clear-btn" onclick="clearNewProdInsumoSelection()"
+                  title="Limpiar búsqueda de insumo"
+                  class="hidden absolute right-2.5 top-2.5 w-6 h-6 rounded-full bg-gray-100 hover:bg-pink-100 text-gray-500 text-xs font-bold flex items-center justify-center">
+                  ✕
+                </button>
+              </div>
+              <input type="hidden" id="new-prod-selected-insumo-id" value="" />
+              <div id="new-prod-insumo-suggestions" class="autocomplete-dropdown insumo-interactive-dropdown hidden"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label id="new-prod-insumo-qty-label" for="new-prod-insumo-qty" class="block text-xs font-semibold text-gray-700 mb-1.5">
+                  Cantidad (unidad de medida)
+                </label>
+                <input type="number" id="new-prod-insumo-qty" inputmode="decimal" min="0.0001" step="any" placeholder="Ej. 45"
+                  class="w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-white text-sm font-semibold text-soul-dark focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+              </div>
+
+              <div>
+                <button type="button" onclick="addInsumoToNewProductForm()"
+                  class="w-full py-2.5 px-4 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  + Añadir Insumo al Producto
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p id="new-prod-selected-insumo-hint" class="text-xs text-gray-500 bg-white/80 px-3.5 py-2 rounded-xl border border-pink-100">
+            Escribe arriba para buscar un insumo y ver su unidad de medida y costo unitario.
+          </p>
+
+          <div id="new-prod-insumos-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="block text-xs sm:text-sm font-semibold text-gray-700">Costo de Producción (COP) *</label>
+              <button type="button" onclick="applyInsumosCostToNewProduct()"
+                class="text-xs font-bold text-soul-strawberry hover:underline shrink-0">
+                Usar costo insumos
+              </button>
+            </div>
+            <input type="number" id="new-prod-cost" inputmode="decimal" required min="0" step="any" value="0"
+              oninput="markNewProdCostManuallyEdited()"
+              class="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+          <div>
+            <label class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">Precio de Venta (COP) *</label>
+            <input type="number" id="new-prod-price" inputmode="numeric" required min="0" step="1" value="0"
+              class="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-soul-pink" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-soul-cream border border-pink-100">
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-soul-dark">Ver En Catálogo</p>
+            <p class="text-xs text-gray-500 mt-0.5">Mostrar esta referencia en el catálogo público de clientes</p>
+          </div>
+          <input type="checkbox" id="new-prod-ver-catalogo" checked class="w-5 h-5 accent-[#183624] cursor-pointer shrink-0" />
+        </div>
+
+        <div>
+          <label class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">Render o Foto del Producto (opcional, se optimiza sola)</label>
+          <input type="file" id="new-prod-image" accept="image/*"
+            class="w-full text-xs sm:text-sm text-gray-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-soul-pastel file:text-soul-strawberry hover:file:bg-pink-100" />
+        </div>
+
+        <div class="sc-modal-sticky-footer flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-pink-100">
+          <button type="button" onclick="closeNewProductModal()"
+            class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-semibold transition">
+            Cancelar
+          </button>
+          <button type="submit" id="btn-submit-new-product"
+            class="px-6 py-2.5 rounded-xl bg-soul-pink hover:bg-soul-strawberry text-white text-xs sm:text-sm font-bold shadow transition">
+            Guardar en Inventario
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PARA REGISTRAR ABONOS A CRÉDITOS -->
+  <div id="credit-abono-modal" class="sc-modal-overlay fixed inset-0 z-50 hidden bg-black/50">
+    <div class="sc-modal-card bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+        <div>
+          <h3 id="credit-modal-title" class="font-brand text-xl font-bold text-soul-strawberry">Registrar Abono</h3>
+          <p id="credit-modal-subtitle" class="text-xs text-gray-500"></p>
+        </div>
+        <button onclick="closeCreditAbonoModal()" class="p-2 rounded-full hover:bg-pink-50 text-gray-500">✕</button>
+      </div>
+      <div id="credit-modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE FACTURA IMPRIMIBLE / DESCARGABLE COMO IMAGEN -->
+  <div id="invoice-modal" class="sc-modal-overlay fixed inset-0 z-50 hidden bg-black/50">
+    <div class="sc-modal-card bg-white rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl space-y-5">
+      <div id="printable-invoice" class="p-4 bg-white text-gray-800"></div>
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-pink-100 no-print">
+        <button type="button" onclick="closeInvoiceModal()" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-semibold text-center transition">
+          Cerrar
+        </button>
+        <button type="button" onclick="downloadCurrentModalInvoice('png')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold text-center transition">
+          <span>📥</span>
+          <span>Guardar imagen</span>
+        </button>
+        <button type="button" id="btn-share-modal-invoice" onclick="shareCurrentModalInvoice()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-soul-pastel hover:bg-pink-100 text-soul-strawberry border border-pink-200 text-xs sm:text-sm font-semibold text-center transition">
+          <span>📤</span>
+          <span>Compartir imagen</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX AMPLIADO DE IMAGEN DE PRODUCTO -->
+  <div id="product-image-lightbox" class="sc-lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto" onclick="handleImageLightboxBackdropClick(event)">
+    <div class="sc-lightbox-topbar">
+      <p id="lightbox-product-caption" class="sc-lightbox-caption"></p>
+      <button type="button" onclick="closeProductImageLightbox()" class="sc-lightbox-close" aria-label="Cerrar imagen ampliada">
+        ✕
+      </button>
+    </div>
+    <div class="sc-lightbox-main">
+      <img id="lightbox-product-img" src="" alt="" class="sc-lightbox-img" />
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE INFERIOR DERECHO: VER BOLSA -->
+  <div id="floating-bottom-cart-wrap" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 hidden">
+    <button type="button" onclick="toggleCartDrawer(true)" id="floating-cart-btn" class="floating-cart-btn">
+      <span class="floating-cart-left">
+        <svg xmlns="http://www.w3.org/2000/svg" class="sc-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span>Ver pedido</span>
+      </span>
+      <span id="floating-cart-summary" class="floating-cart-pill">0 uds · $0</span>
+    </button>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white border-t border-pink-100 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <p>© 2026 <strong class="text-soul-strawberry">GS Creative Studio</strong> (@bygsstudio) · Impresión 3D, Modelado &amp; Prototipado</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://wa.me/573019326081" target="_blank" rel="noopener noreferrer" class="font-semibold text-soul-strawberry hover:underline">
+          WhatsApp: +57 301 9326081
+        </a>
+        <span>·</span>
+        <a href="https://linktr.ee/GScstudio" target="_blank" rel="noopener noreferrer" class="font-semibold text-soul-pink hover:underline">
+          linktr.ee/GScstudio
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
